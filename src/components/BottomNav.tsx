@@ -16,7 +16,6 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 }) => {
   const isHomeActive = activeTab === 'shop';
   const isDashboardActive = activeTab === 'customer-dashboard' || activeTab === 'owner-dashboard';
-  const isAccountActive = activeTab === 'profile';
 
   const handleHomeClick = () => {
     setActiveTab('shop');
@@ -33,18 +32,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     }
   };
 
-  const handleAccountClick = () => {
-    if (userRole === 'guest') {
-      onOpenAuthModal();
-    } else {
-      setActiveTab('profile');
-    }
-  };
-
   return (
     <nav
       aria-label="Bottom Navigation"
-      className="!fixed !block bottom-0 left-0 right-0 w-full z-[9999] bg-white dark:bg-[#0D0D0D] backdrop-blur-md border-t border-gray-300 dark:border-[#333] shadow-[0_-4px_20px_rgba(0,0,0,0.15)] h-16 sm:h-20 flex items-center justify-around px-4 sm:px-6 notranslate select-none"
+      className="fixed bottom-0 left-0 right-0 w-full z-50 bg-white/95 dark:bg-[#0D0D0D]/95 backdrop-blur-md border-t border-gray-200 dark:border-[#262626] shadow-[0_-2px_12px_rgba(0,0,0,0.08)] h-14 sm:h-16 flex flex-row items-center justify-center gap-12 sm:gap-20 px-4 notranslate select-none"
       translate="no"
     >
       {/* 1. Home Logo Only */}
@@ -53,14 +44,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         onClick={handleHomeClick}
         aria-label="Home"
         title="Home"
-        className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer text-[#D10000] hover:text-[#B00000] ${
+        className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer ${
           isHomeActive
-            ? 'scale-110 drop-shadow-[0_2px_8px_rgba(209,0,0,0.35)]'
-            : 'hover:scale-105'
+            ? 'text-[#D10000] scale-110 drop-shadow-[0_2px_8px_rgba(209,0,0,0.35)]'
+            : 'text-gray-700 dark:text-gray-300 hover:text-[#D10000] hover:scale-105'
         }`}
       >
         <svg
-          className="w-6 h-6 stroke-current stroke-2 fill-none"
+          className="w-6 h-6 sm:w-7 sm:h-7 stroke-current stroke-2 fill-none"
           viewBox="0 0 24 24"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -74,44 +65,21 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       <button
         type="button"
         onClick={handleDashboardClick}
-        aria-label="Dashboard"
-        title="Dashboard"
-        className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer text-[#D10000] hover:text-[#B00000] ${
+        aria-label="Shield"
+        title="Shield"
+        className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer ${
           isDashboardActive
-            ? 'scale-110 drop-shadow-[0_2px_8px_rgba(209,0,0,0.35)]'
-            : 'hover:scale-105'
+            ? 'text-[#D10000] scale-110 drop-shadow-[0_2px_8px_rgba(209,0,0,0.35)]'
+            : 'text-gray-700 dark:text-gray-300 hover:text-[#D10000] hover:scale-105'
         }`}
       >
         <svg
-          className="w-6 h-6 stroke-current stroke-2 fill-none"
+          className="w-6 h-6 sm:w-7 sm:h-7 stroke-current stroke-2 fill-none"
           viewBox="0 0 24 24"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
-      </button>
-
-      {/* 3. Account Logo Only */}
-      <button
-        type="button"
-        onClick={handleAccountClick}
-        aria-label="Account"
-        title="Account"
-        className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer text-[#D10000] hover:text-[#B00000] ${
-          isAccountActive
-            ? 'scale-110 drop-shadow-[0_2px_8px_rgba(209,0,0,0.35)]'
-            : 'hover:scale-105'
-        }`}
-      >
-        <svg
-          className="w-6 h-6 stroke-current stroke-2 fill-none"
-          viewBox="0 0 24 24"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-          <circle cx="12" cy="7" r="4" />
         </svg>
       </button>
     </nav>
