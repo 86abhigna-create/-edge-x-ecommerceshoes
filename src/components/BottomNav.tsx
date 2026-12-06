@@ -35,7 +35,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="Bottom Navigation"
-      className="fixed bottom-0 left-0 right-0 w-full z-50 bg-white/95 dark:bg-[#0D0D0D]/95 backdrop-blur-md border-t border-gray-200 dark:border-[#262626] shadow-[0_-2px_12px_rgba(0,0,0,0.08)] h-14 sm:h-16 flex flex-row items-center justify-center gap-12 sm:gap-20 px-4 notranslate select-none"
+      className="fixed bottom-0 left-0 right-0 w-full z-50 bg-white/95 dark:bg-[#0D0D0D]/95 backdrop-blur-md border-t border-gray-200 dark:border-[#262626] shadow-[0_-2px_12px_rgba(0,0,0,0.08)] h-12 sm:h-14 flex flex-row items-center justify-center gap-10 sm:gap-16 px-4 notranslate select-none"
       translate="no"
     >
       {/* 1. Home Logo Only */}
@@ -44,14 +44,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         onClick={handleHomeClick}
         aria-label="Home"
         title="Home"
-        className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer ${
+        className={`flex items-center justify-center p-2 rounded-full transition-all cursor-pointer ${
           isHomeActive
-            ? 'text-[#D10000] scale-110 drop-shadow-[0_2px_8px_rgba(209,0,0,0.35)]'
+            ? 'text-[#D10000] scale-105 drop-shadow-[0_2px_6px_rgba(209,0,0,0.3)]'
             : 'text-gray-700 dark:text-gray-300 hover:text-[#D10000] hover:scale-105'
         }`}
       >
         <svg
-          className="w-6 h-6 sm:w-7 sm:h-7 stroke-current stroke-2 fill-none"
+          className="w-5 h-5 stroke-current stroke-2 fill-none"
           viewBox="0 0 24 24"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -67,14 +67,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         onClick={handleDashboardClick}
         aria-label="Shield"
         title="Shield"
-        className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer ${
+        className={`flex items-center justify-center p-2 rounded-full transition-all cursor-pointer ${
           isDashboardActive
-            ? 'text-[#D10000] scale-110 drop-shadow-[0_2px_8px_rgba(209,0,0,0.35)]'
+            ? 'text-[#D10000] scale-105 drop-shadow-[0_2px_6px_rgba(209,0,0,0.3)]'
             : 'text-gray-700 dark:text-gray-300 hover:text-[#D10000] hover:scale-105'
         }`}
       >
         <svg
-          className="w-6 h-6 sm:w-7 sm:h-7 stroke-current stroke-2 fill-none"
+          className="w-5 h-5 stroke-current stroke-2 fill-none"
           viewBox="0 0 24 24"
           strokeLinecap="round"
           strokeLinejoin="round"
